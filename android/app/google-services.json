@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "637604790556",
+    "project_id": "bugle-eb319",
+    "storage_bucket": "bugle-eb319.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:637604790556:android:38b945e08db9448503bad9",
+        "android_client_info": {
+          "package_name": "com.samael.aiev"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "637604790556-jvf350mc3nu2puv2fd6tmbvlc1m05b1c.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.samael.aiev",
+            "certificate_hash": "30ca8a03bbcf6ddd186214fff7165074d816af73"
+          }
+        },
+        {
+          "client_id": "637604790556-paatsnq0ro3d5t73bhqn5le5jqadgeg9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBuf3-_JV9bj2QPGfSG0qYmWDZkXhqCXHE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "637604790556-paatsnq0ro3d5t73bhqn5le5jqadgeg9.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "637604790556-qb0tmc6feq20k65e31um4bd8g2d48adq.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.samael.evai"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
