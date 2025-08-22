@@ -19,6 +19,22 @@ class AuthService {
     return await _firebaseAuth.signOut();
   }
 
+  Future<UserCredential?> signInWithEmailPassword(
+    String email,
+    String password,
+  ) async {
+    try {
+      final credential = await _firebaseAuth.signInWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+      return credential;
+    } on FirebaseAuthException catch (e) {
+      // log/throw error if you want
+      return null;
+    }
+  }
+
   Future<UserCredential?> signInWithGoogle() async {
     // Trigger the authentication flow
     try {

@@ -4,11 +4,13 @@ import 'package:e3ai/features/login/data/logo.dart';
 import 'package:flutter/material.dart';
 import 'package:iconify_flutter/iconify_flutter.dart';
 
+enum Login { google, apple, email }
+
 class Loginbutton extends StatelessWidget {
-  const Loginbutton({super.key, required this.onTap, this.google = false});
+  const Loginbutton({super.key, required this.onTap, required this.loginType});
 
   final Function() onTap;
-  final bool google;
+  final Login loginType;
 
   @override
   Widget build(BuildContext context) {
@@ -17,9 +19,11 @@ class Loginbutton extends StatelessWidget {
         onTap();
       },
       style: ElevatedButton.styleFrom(
-        backgroundColor: google
+        backgroundColor: loginType == Login.google
             ? AppColors.onSurfaceBlack
-            : AppColors.defaultWhite,
+            : loginType == Login.apple
+            ? AppColors.defaultWhite
+            : AppColors.electricGreen,
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -28,10 +32,12 @@ class Loginbutton extends StatelessWidget {
           Padding(
             padding: EdgeInsetsGeometry.only(right: 8),
             child: Text(
-              google
+              loginType == Login.google
                   ? StringConstants.signInWithGoogle
-                  : StringConstants.signInWithApple,
-              style: google
+                  : loginType == Login.apple
+                  ? StringConstants.signInWithApple
+                  : StringConstants.signIn,
+              style: loginType == Login.google
                   ? TextStyles.juraBold.defaultWhite.copyWith(
                       fontSize: 12,
                       letterSpacing: -0.5,
@@ -42,11 +48,12 @@ class Loginbutton extends StatelessWidget {
                     ),
             ),
           ),
-          Iconify(
-            google ? googleIcon : appleIcon,
-            size: 16,
-            color: google ? null : AppColors.background,
-          ),
+          if (loginType == Login.google || loginType == Login.apple)
+            Iconify(
+              loginType == Login.google ? googleIcon : appleIcon,
+              size: 16,
+              color: loginType == Login.google ? null : AppColors.background,
+            ),
         ],
       ),
     );

@@ -32,6 +32,19 @@ class AuthCubit extends Cubit<AuthState> {
     emit(AuthAuthenticated());
   }
 
+  Future<void> signInWithEmailPassword(String email, String password) async {
+    emit(AuthLoading());
+    final userCredential = await _authService.signInWithEmailPassword(
+      email,
+      password,
+    );
+    if (userCredential != null) {
+      emit(AuthAuthenticated());
+    } else {
+      emit(AuthUnauthenticated());
+    }
+  }
+
   Future<void> signOut() async {
     await _authService.signOut();
     emit(AuthUnauthenticated());
