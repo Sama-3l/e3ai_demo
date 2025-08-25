@@ -364,7 +364,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
                                           ),
                                           const SizedBox(height: 8),
                                           Text(
-                                            "3/160, Vishwas Khand, Gomti nagar, Lucknow",
+                                            "Cupertino, San Francisco",
                                             softWrap: true,
                                             maxLines: 3,
                                             style: TextStyles
